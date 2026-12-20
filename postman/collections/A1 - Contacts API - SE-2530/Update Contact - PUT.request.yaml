@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3000/api/contacts/contact-01
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"John Smith Updated\",\r
+
+    \  \"email\": \"john.updated@example.com\",\r
+
+    \  \"phone\": \"+77011234567\",\r
+
+    \  \"group\": \"family\"\r
+
+    }"
+order: 4000

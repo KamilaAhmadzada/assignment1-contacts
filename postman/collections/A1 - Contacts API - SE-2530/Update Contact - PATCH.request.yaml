@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:3000/api/contacts/contact-01
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \  \"phone\": \"+77019998877\"\r
+
+    }"
+order: 5000
