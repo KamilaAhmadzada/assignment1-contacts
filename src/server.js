@@ -8,7 +8,6 @@ const PORT = process.env.PORT || 3000;
 const server = http.createServer(async (req, res) => {
     const startTime = Date.now();
 
-    // Log every completed request
     res.on('finish', () => {
         const duration = Date.now() - startTime;
         const timestamp = new Date().toISOString();
@@ -24,10 +23,14 @@ const server = http.createServer(async (req, res) => {
         console.error('Server error:', error.message);
 
         if (!res.headersSent) {
-            sendJson(res, 500, {
+            const statusCode = error.statusCode || 500;
+
+            sendJson(res, statusCode, {
                 error: {
-                    status: 500,
-                    message: 'Internal server error'
+                    status: statusCode,
+                    message: statusCode === 400
+                        ? error.message
+                        : 'Internal server error'
                 }
             });
         } else if (!res.writableEnded) {

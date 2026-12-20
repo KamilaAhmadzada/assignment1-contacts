@@ -25,13 +25,19 @@ function parseBody(req) {
                     typeof parsed !== 'object' ||
                     Array.isArray(parsed)
                 ) {
-                    reject(new Error('Request body must be a JSON object'));
+                    const error = new Error(
+                        'Request body must be a JSON object'
+                    );
+                    error.statusCode = 400;
+                    reject(error);
                     return;
                 }
 
                 resolve(parsed);
             } catch (error) {
-                reject(new Error('Invalid JSON'));
+                const invalidError = new Error('Invalid JSON');
+                invalidError.statusCode = 400;
+                reject(invalidError);
             }
         });
 
